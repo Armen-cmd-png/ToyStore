@@ -1,345 +1,443 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v6.5.1/css/all.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>ToyStore - Quality Toys for Happy Childhood</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.1/css/all.css" />
-  <link rel="stylesheet" href="style.css" />
-  <title>ToyStore</title>
-</head>
-
-<body>
-  <div class="top-header" id="top-header">
-    <div class="mail">
-      <a href="tel:+12345678912"><i class="fa-solid fa-phone"></i> +1 234 567-8912</a>
-      <a href="mailto:toystore@template.com"><i class="fa-solid fa-envelope"></i> toystore@template.com</a>
-    </div>
-    <div class="socials">
-      <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-      <a href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-      <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
-      <a href="https://youtube.com/" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-    </div>
-  </div>
-
-  <header id="header">
-    <div class="left">
-      <a style="text-decoration: none;" href="#top-header">
-        <h1 class="logo">🎁 Toy Store</h1>
-      </a>
-      <nav>
-        <ul>
-          <li><a href="#products-section">Catalog</a></li>
-          <li><a href="#promotions">Delivery</a></li>
-          <li><a href="#promotions">About</a></li>
-          <li><a href="#contacts">Contacts</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="cart" id="cart">
-      <h6>Cart</h6>
-      <i class="fa-solid fa-cart-shopping"></i>
-      <span class="cart-count" id="cart-count">0</span>
-    </div>
-  </header>
-
-  <div id="cartModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>🛒 Your Cart</h2>
-        <span class="close-modal">&times;</span>
+  <body>
+    <div class="top-header" id="top-header">
+      <div class="mail">
+        <a href="tel:+12345678912"
+          ><i class="fa-solid fa-phone"></i> +1 234 567-8912</a
+        >
+        <a href="mailto:toystore@template.com"
+          ><i class="fa-solid fa-envelope"></i> toystore@template.com</a
+        >
       </div>
+      <div class="socials">
+        <a href="https://twitter.com/" target="_blank" aria-label="Twitter"
+          ><i class="fa-brands fa-twitter"></i
+        ></a>
+        <a href="https://facebook.com/" target="_blank" aria-label="Facebook"
+          ><i class="fa-brands fa-facebook"></i
+        ></a>
+        <a href="https://instagram.com/" target="_blank" aria-label="Instagram"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+        <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest"
+          ><i class="fa-brands fa-pinterest"></i
+        ></a>
+        <a href="https://youtube.com/" target="_blank" aria-label="YouTube"
+          ><i class="fa-brands fa-youtube"></i
+        ></a>
+      </div>
+    </div>
 
-      <div class="modal-body">
-        <div class="cart-empty" id="cartEmpty">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <p>Your cart is empty</p>
-          <button class="btn-continue">Continue Shopping</button>
+    <header id="header">
+      <div class="left">
+        <a style="text-decoration: none" href="#top-header">
+          <h1 class="logo">🎁 Toy Store</h1>
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#products-section">Catalog</a></li>
+            <li><a href="#promotions">Delivery</a></li>
+            <li><a href="#promotions">About</a></li>
+            <li><a href="#contacts">Contacts</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="cart" id="cart">
+        <h6>Cart</h6>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count" id="cart-count">0</span>
+      </div>
+    </header>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>🛒 Your Cart</h2>
+          <span class="close-modal">&times;</span>
         </div>
-
-        <div class="cart-items" id="cartItems" style="display: none"></div>
-
-        <div class="cart-total" id="cartTotal" style="display: none">
-          <p>Total: <span>$0.00</span></p>
-          <button class="btn-checkout">Checkout</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section class="banner" id="banner">
-    <div class="banner-image">
-      <img src="banner/492409d1b25ad195077d1976979f5730fc880e57.jpg" alt="Toy Store Banner with colorful toys" />
-    </div>
-    <div class="hero">
-      <h5>🎈 Say Hello to Toy Store</h5>
-      <h1>Free Ecommerce Template for Webflow</h1>
-      <button class="catalog-btn" id="catalog-btn">Open Catalog</button>
-    </div>
-  </section>
-
-  <div class="categories-container">
-    <div class="category-card stuffed-animals">
-      <div class="category-content">
-        <h2 class="category-title">Stuffed Animals</h2>
-        <button class="shop-now-btn" onclick="scrollToCatalog()">
-          Shop Now
-        </button>
-      </div>
-      <div class="category-image">
-        <img src="stuffed/10c8d84188ebc6779e54aa4e70e40fe482905025.png" alt="Stuffed Animals" />
-      </div>
-    </div>
-
-    <div class="category-card wooden-toys">
-      <div class="category-content">
-        <h2 class="category-title">Wooden Toys</h2>
-        <button class="shop-now-btn" onclick="scrollToCatalog()">
-          Shop Now
-        </button>
-      </div>
-      <div class="category-image">
-        <img src="stuffed/d7b1ab86ef7c70da688a0da7873908656248643f.png" alt="Wooden Toys" />
-      </div>
-    </div>
-  </div>
-
-  <div class="products-section" id="products-section">
-    <div class="products-header">
-      <h2>Stuffed Animals</h2>
-      <div class="see-all">
-        <a href="#catalog">See All Toys</a>
-      </div>
-    </div>
-
-    <div class="products-grid">
-      <div class="product-card">
-        <img src="stuffed/10c8d84188ebc6779e54aa4e70e40fe482905025.png" alt="Teddy Bear" />
-        <div class="product-name">Teddy Bear</div>
-        <div class="product-price">$30.00 USD</div>
-        <button class="add-to-cart-btn" data-id="1" data-name="Teddy Bear" data-price="30.00">
-          Add to Cart
-        </button>
-      </div>
-
-      <div class="product-card">
-        <img src="products/2.png" alt="Mega Plush Toy" />
-        <div class="product-name">Mega Plush Toy</div>
-        <div class="product-price">$38.00 USD</div>
-        <button class="add-to-cart-btn" data-id="2" data-name="Mega Plush Toy" data-price="38.00">
-          Add to Cart
-        </button>
-      </div>
-
-      <div class="product-card">
-        <img src="products/3.png" alt="Cute Dog" />
-        <div class="product-name">Cute Dog</div>
-        <div class="product-price">$24.00 USD</div>
-        <button class="add-to-cart-btn" data-id="3" data-name="Cute Dog" data-price="24.00">
-          Add to Cart
-        </button>
-      </div>
-
-      <div class="product-card">
-        <img src="products/4.png" alt="Little Friend" />
-        <div class="product-name">Little Friend</div>
-        <div class="product-price">$27.00 USD</div>
-        <button class="add-to-cart-btn" data-id="4" data-name="Little Friend" data-price="27.00">
-          Add to Cart
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="products-section">
-    <div class="products-header">
-      <h2>Wooden Toys</h2>
-      <div class="see-all">
-        <a href="#catalog">See All Toys</a>
-      </div>
-    </div>
-
-    <div class="products-grid">
-      <div class="product-card">
-        <img src="products/5.png" alt="Happy Flower" />
-        <div class="product-name">Happy Flower</div>
-        <div class="product-price">$38.00 USD</div>
-        <button class="add-to-cart-btn" data-id="5" data-name="Happy Flower" data-price="38.00">
-          Add to Cart
-        </button>
-      </div>
-
-      <div class="product-card">
-        <img src="products/6.png" alt="Lift Machine" />
-        <div class="product-name">Lift Machine</div>
-        <div class="product-price">$24.00 USD</div>
-        <button class="add-to-cart-btn" data-id="6" data-name="Lift Machine" data-price="24.00">
-          Add to Cart
-        </button>
-      </div>
-
-      <div class="product-card">
-        <img src="products/7.png" alt="Wooden Camera" />
-        <div class="product-name">Wooden Camera</div>
-        <div class="product-price">$32.00 USD</div>
-        <button class="add-to-cart-btn" data-id="7" data-name="Wooden Camera" data-price="32.00">
-          Add to Cart
-        </button>
-      </div>
-
-      <div class="product-card">
-        <img src="products/8.png" alt="Little Rabbit" />
-        <div class="product-name">Little Rabbit</div>
-        <div class="product-price">$16.00 USD</div>
-        <button class="add-to-cart-btn" data-id="8" data-name="Little Rabbit" data-price="16.00">
-          Add to Cart
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <section class="promotions" id="promotions">
-    <div class="promo-card free-shipping">
-      <i class="fa-solid fa-truck-fast"></i>
-      <div class="promo-content">
-        <h3>Free Shipping</h3>
-        <p>On all orders over $50</p>
-      </div>
-    </div>
-
-    <div class="promo-card easy-returns">
-      <i class="fa-solid fa-rotate-left"></i>
-      <div class="promo-content">
-        <h3>Easy Returns</h3>
-        <p>30-day return policy</p>
-      </div>
-    </div>
-
-    <div class="promo-card secure-payment">
-      <i class="fa-solid fa-shield-halved"></i>
-      <div class="promo-content">
-        <h3>Secure Payment</h3>
-        <p>100% secure checkout</p>
-      </div>
-    </div>
-
-    <div class="promo-card support">
-      <i class="fa-solid fa-headset"></i>
-      <div class="promo-content">
-        <h3>24/7 Support</h3>
-        <p>Dedicated support team</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="subscribe-section" id="subscribe">
-    <div class="subscribe-container">
-      <div class="subscribe-content">
-        <h2>📬 Stay Updated</h2>
-        <p>Subscribe to our newsletter and get 10% off your first order!</p>
-        <p class="subscribe-subtitle">
-          Plus be the first to know about new arrivals, special offers, and
-          toy news.
-        </p>
-
-        <form class="subscribe-form" id="subscribe-form">
-          <div class="form-group">
-            <input type="email" id="subscribe-email" placeholder="Enter your email address" required
-              aria-label="Email address" />
-            <button type="submit" class="subscribe-btn">
-              <i class="fa-solid fa-paper-plane"></i> Subscribe
-            </button>
+        <div class="modal-body">
+          <div class="cart-empty" id="cartEmpty">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <p>Your cart is empty</p>
+            <button class="btn-continue">Continue Shopping</button>
           </div>
-          <div class="form-checkbox">
-            <input type="checkbox" id="subscribe-agree" required />
-            <label for="subscribe-agree">
-              I agree to receive marketing emails from Toy Store
-            </label>
-          </div>
-        </form>
-
-        <div class="subscribe-success" id="subscribe-success" style="display: none">
-          <i class="fa-solid fa-circle-check"></i>
-          <p>
-            Thank you for subscribing! Check your email for the discount code.
-          </p>
-        </div>
-
-        <div class="subscribe-benefits">
-          <div class="benefit">
-            <i class="fa-solid fa-gift"></i>
-            <span>Exclusive discounts</span>
-          </div>
-          <div class="benefit">
-            <i class="fa-solid fa-star"></i>
-            <span>New arrivals first</span>
-          </div>
-          <div class="benefit">
-            <i class="fa-solid fa-tag"></i>
-            <span>Special offers</span>
+          <div class="cart-items" id="cartItems" style="display: none"></div>
+          <div class="cart-total" id="cartTotal" style="display: none">
+            <p>Total: <span>$0.00</span></p>
+            <button class="btn-checkout">Checkout</button>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="subscribe-image">
+    <!-- Banner Section -->
+    <section class="banner" id="banner">
+      <div class="banner-image">
         <img
-          src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
-          alt="Child playing with toys">
+          src="banner/492409d1b25ad195077d1976979f5730fc880e57.jpg"
+          alt="Toy Store Banner with colorful toys"
+        />
       </div>
-  </section>
+      <div class="hero">
+        <h5>🎈 Say Hello to Toy Store</h5>
+        <h1>Free Ecommerce Template for Webflow</h1>
+        <button class="catalog-btn" id="catalog-btn">Open Catalog</button>
+      </div>
+    </section>
 
-
-  <footer class="footer" id="contacts">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3 class="footer-logo">🎁 Toy Store</h3>
-        <p>Quality toys for happy childhood moments.</p>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+    <!-- Categories -->
+    <div class="categories-container">
+      <div class="category-card stuffed-animals">
+        <div class="category-content">
+          <h2 class="category-title">Stuffed Animals</h2>
+          <button class="shop-now-btn" onclick="scrollToCatalog()">
+            Shop Now
+          </button>
+        </div>
+        <div class="category-image">
+          <img
+            src="stuffed/10c8d84188ebc6779e54aa4e70e40fe482905025.png"
+            alt="Stuffed Animals"
+          />
         </div>
       </div>
-      <div class="footer-section">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#products-section">Shop</a></li>
-          <li><a href="#promotions">Delivery</a></li>
-          <li><a href="#promotions">About Us</a></li>
-          <li><a href="#contacts">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Returns</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h4>Contact Us</h4>
-        <p><i class="fas fa-map-marker-alt">123 Toy Street, City</i></p>
-        <p><i class="fas fa-phone"></i> +1 234 567-8912</p>
-        <p><i class="fas fa-envelope"></i> info@toystore.com</p>
+
+      <div class="category-card wooden-toys">
+        <div class="category-content">
+          <h2 class="category-title">Wooden Toys</h2>
+          <button class="shop-now-btn" onclick="scrollToCatalog()">
+            Shop Now
+          </button>
+        </div>
+        <div class="category-image">
+          <img
+            src="stuffed/d7b1ab86ef7c70da688a0da7873908656248643f.png"
+            alt="Wooden Toys"
+          />
+        </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2024 Toy Store. All rights reserved.</p>
-      <div class="payment-icons">
-        <i class="fab fa-cc-visa"></i>
-        <i class="fab fa-cc-mastercard"></i>
-        <i class="fab fa-cc-amex"></i>
-        <i class="fab fa-cc-paypal"></i>
+
+    <!-- Stuffed Animals Section -->
+    <div class="products-section" id="products-section">
+      <div class="products-header">
+        <h2>Stuffed Animals</h2>
+        <div class="see-all">
+          <a href="#catalog">See All Toys</a>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <img
+            src="stuffed/10c8d84188ebc6779e54aa4e70e40fe482905025.png"
+            alt="Teddy Bear"
+          />
+          <div class="product-name">Teddy Bear</div>
+          <div class="product-price">$30.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="1"
+            data-name="Teddy Bear"
+            data-price="30.00"
+            data-img="stuffed/10c8d84188ebc6779e54aa4e70e40fe482905025.png"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img src="products/2.png" alt="Mega Plush Toy" />
+          <div class="product-name">Mega Plush Toy</div>
+          <div class="product-price">$38.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="2"
+            data-name="Mega Plush Toy"
+            data-price="38.00"
+            data-img="products/2.png"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img src="products/3.png" alt="Cute Dog" />
+          <div class="product-name">Cute Dog</div>
+          <div class="product-price">$24.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="3"
+            data-name="Cute Dog"
+            data-price="24.00"
+            data-img="products/3.png"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img src="products/4.png" alt="Little Friend" />
+          <div class="product-name">Little Friend</div>
+          <div class="product-price">$27.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="4"
+            data-name="Little Friend"
+            data-price="27.00"
+            data-img="products/4.png"
+          >
+            Add to Cart
+          </button>
+        </div>
       </div>
     </div>
-  </footer>
 
-  <script src="script.js"></script>
-</body>
+    <!-- Wooden Toys Section -->
+    <div class="products-section">
+      <div class="products-header">
+        <h2>Wooden Toys</h2>
+        <div class="see-all">
+          <a href="#catalog">See All Toys</a>
+        </div>
+      </div>
 
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="products/5.png" alt="Happy Flower" />
+          <div class="product-name">Happy Flower</div>
+          <div class="product-price">$38.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="5"
+            data-name="Happy Flower"
+            data-price="38.00"
+            data-img="products/5.png"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img src="products/6.png" alt="Lift Machine" />
+          <div class="product-name">Lift Machine</div>
+          <div class="product-price">$24.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="6"
+            data-name="Lift Machine"
+            data-price="24.00"
+            data-img="products/6.png"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img src="products/7.png" alt="Wooden Camera" />
+          <div class="product-name">Wooden Camera</div>
+          <div class="product-price">$32.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="7"
+            data-name="Wooden Camera"
+            data-price="32.00"
+            data-img="products/7.png"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img src="products/8.png" alt="Little Rabbit" />
+          <div class="product-name">Little Rabbit</div>
+          <div class="product-price">$16.00 USD</div>
+          <button
+            class="add-to-cart-btn"
+            data-id="8"
+            data-name="Little Rabbit"
+            data-price="16.00"
+            data-img="products/8.png"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promotions Section -->
+    <section class="promotions" id="promotions">
+      <div class="promo-card free-shipping">
+        <i class="fa-solid fa-truck-fast"></i>
+        <div class="promo-content">
+          <h3>Free Shipping</h3>
+          <p>On all orders over $50</p>
+        </div>
+      </div>
+
+      <div class="promo-card easy-returns">
+        <i class="fa-solid fa-rotate-left"></i>
+        <div class="promo-content">
+          <h3>Easy Returns</h3>
+          <p>30-day return policy</p>
+        </div>
+      </div>
+
+      <div class="promo-card secure-payment">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div class="promo-content">
+          <h3>Secure Payment</h3>
+          <p>100% secure checkout</p>
+        </div>
+      </div>
+
+      <div class="promo-card support">
+        <i class="fa-solid fa-headset"></i>
+        <div class="promo-content">
+          <h3>24/7 Support</h3>
+          <p>Dedicated support team</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe-section" id="subscribe">
+      <div class="subscribe-container">
+        <div class="subscribe-content">
+          <h2>📬 Stay Updated</h2>
+          <p>Subscribe to our newsletter and get 10% off your first order!</p>
+          <p class="subscribe-subtitle">
+            Plus be the first to know about new arrivals, special offers, and
+            toy news.
+          </p>
+
+          <form class="subscribe-form" id="subscribe-form">
+            <div class="form-group">
+              <input
+                type="email"
+                id="subscribe-email"
+                placeholder="Enter your email address"
+                required
+              />
+              <button type="submit" class="subscribe-btn">
+                <i class="fa-solid fa-paper-plane"></i> Subscribe
+              </button>
+            </div>
+            <div class="form-checkbox">
+              <input type="checkbox" id="subscribe-agree" required />
+              <label for="subscribe-agree">
+                I agree to receive marketing emails from Toy Store
+              </label>
+            </div>
+          </form>
+
+          <div
+            class="subscribe-success"
+            id="subscribe-success"
+            style="display: none"
+          >
+            <i class="fa-solid fa-circle-check"></i>
+            <p>
+              Thank you for subscribing! Check your email for the discount code.
+            </p>
+          </div>
+
+          <div class="subscribe-benefits">
+            <div class="benefit">
+              <i class="fa-solid fa-gift"></i>
+              <span>Exclusive discounts</span>
+            </div>
+            <div class="benefit">
+              <i class="fa-solid fa-star"></i>
+              <span>New arrivals first</span>
+            </div>
+            <div class="benefit">
+              <i class="fa-solid fa-tag"></i>
+              <span>Special offers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subscribe-image">
+          <img
+            src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            alt="Child playing with toys"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacts">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="footer-logo">🎁 Toy Store</h3>
+          <p>Quality toys for happy childhood moments.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Pinterest"
+              ><i class="fab fa-pinterest"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#products-section">Shop</a></li>
+            <li><a href="#promotions">Delivery</a></li>
+            <li><a href="#promotions">About Us</a></li>
+            <li><a href="#contacts">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Toy Street, City</p>
+          <p><i class="fas fa-phone"></i> +1 234 567-8912</p>
+          <p><i class="fas fa-envelope"></i> info@toystore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Toy Store. All rights reserved.</p>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-amex"></i>
+          <i class="fab fa-cc-paypal"></i>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
 </html>

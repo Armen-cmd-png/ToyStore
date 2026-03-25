@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // DOM Elements
   const modal = document.getElementById("cartModal");
   const cartBtn = document.querySelector(".cart");
   const closeBtn = document.querySelector(".close-modal");
@@ -6,104 +7,88 @@ document.addEventListener("DOMContentLoaded", function () {
   const addToCartBtns = document.querySelectorAll(".add-to-cart-btn");
   const cartCount = document.getElementById("cart-count");
   const cartEmpty = document.getElementById("cartEmpty");
-  const cartItems = document.getElementById("cartItems");
+  const cartItemsContainer = document.getElementById("cartItems");
   const cartTotal = document.getElementById("cartTotal");
-  const cartItemsContainer = document.querySelector("#cartItems");
   const totalSpan = document.querySelector(".cart-total span");
   const checkoutBtn = document.querySelector(".btn-checkout");
   const catalogBtn = document.getElementById("catalog-btn");
   const shopNowBtns = document.querySelectorAll(".shop-now-btn");
+  const subscribeForm = document.getElementById("subscribe-form");
+  const subscribeSuccess = document.getElementById("subscribe-success");
+  const subscribeEmail = document.getElementById("subscribe-email");
 
+  // Cart Data
   let cart = JSON.parse(localStorage.getItem("toyStoreCart")) || [];
 
-  updateCartCount();
-  updateCartDisplay();
-
-  cartBtn.addEventListener("click", openCartModal);
-
-  function openCartModal() {
-    modal.style.display = "block";
-    document.body.style.overflow = "hidden";
-    updateCartDisplay();
+  // Update cart count badge
+  function updateCartCount() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    if (cartCount) cartCount.textContent = totalItems;
   }
 
-  function closeCartModal() {
-    modal.style.display = "none";
-    document.body.style.overflow = "auto";
+  // Show notification
+  function showNotification(message, type = "success") {
+    const notification = document.createElement("div");
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+      notification.style.animation = "fadeOut 0.3s ease forwards";
+      setTimeout(() => notification.remove(), 300);
+    }, 3000);
   }
 
-  closeBtn.addEventListener("click", closeCartModal);
-  continueBtn.addEventListener("click", closeCartModal);
-
-  window.addEventListener("click", function (event) {
-    if (event.target === modal) {
-      closeCartModal();
-    }
-  });
-
-  addToCartBtns.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      const id = btn.getAttribute("data-id");
-      const name = btn.getAttribute("data-name");
-      const price = parseFloat(btn.getAttribute("data-price"));
-      const productCard = btn.closest(".product-card");
-      const img = productCard.querySelector("img").getAttribute("src");
-
-      const originalText = btn.textContent;
-      const originalBg = btn.style.backgroundColor;
-
-      btn.textContent = "✓ Added!";
-      btn.style.backgroundColor = "#4CAF50";
-      btn.disabled = true;
-
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.style.backgroundColor = originalBg;
-        btn.disabled = false;
-      }, 1500);
-
-      addToCart(id, name, price, img);
-      showNotification(`${name} added to cart!`);
-    });
-  });
-
+  // Add to cart function
   function addToCart(id, name, price, img) {
     const existingItem = cart.find((item) => item.id === id);
     if (existingItem) {
       existingItem.quantity += 1;
     } else {
-      const newItem = {
-        id: id,
-        price: price,
-        name: name,
-        quantity: 1,
-        img: img,
-      };
-      cart.push(newItem);
+      cart.push({ id, name, price: parseFloat(price), quantity: 1, img });
     }
     localStorage.setItem("toyStoreCart", JSON.stringify(cart));
     updateCartCount();
     updateCartDisplay();
   }
 
-  function updateCartCount() {
-    const totalItems = cart.reduce((sum, item) => {
-      return sum + item.quantity;
-    }, 0);
-    cartCount.textContent = totalItems;
+  // Update quantity
+  function updateQuantity(id, change) {
+    const item = cart.find((item) => item.id === id);
+    if (item) {
+      item.quantity += change;
+      if (item.quantity <= 0) {
+        cart = cart.filter((item) => item.id !== id);
+      }
+      localStorage.setItem("toyStoreCart", JSON.stringify(cart));
+      updateCartCount();
+      updateCartDisplay();
+    }
   }
 
+  // Remove from cart
+  function removeFromCart(id) {
+    cart = cart.filter((item) => item.id !== id);
+    localStorage.setItem("toyStoreCart", JSON.stringify(cart));
+    updateCartCount();
+    updateCartDisplay();
+    showNotification("Item removed from cart", "error");
+  }
+
+  // Update cart display in modal
   function updateCartDisplay() {
+    if (!cartItemsContainer) return;
+
     if (cart.length === 0) {
-      cartEmpty.style.display = "block";
-      cartItems.style.display = "none";
-      cartTotal.style.display = "none";
+      if (cartEmpty) cartEmpty.style.display = "block";
+      if (cartItemsContainer) cartItemsContainer.style.display = "none";
+      if (cartTotal) cartTotal.style.display = "none";
       return;
     }
 
-    cartEmpty.style.display = "none";
-    cartItems.style.display = "block";
-    cartTotal.style.display = "block";
+    if (cartEmpty) cartEmpty.style.display = "none";
+    if (cartItemsContainer) cartItemsContainer.style.display = "block";
+    if (cartTotal) cartTotal.style.display = "block";
 
     cartItemsContainer.innerHTML = "";
     let total = 0;
@@ -123,9 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <button class="btn-minus" data-id="${item.id}">-</button>
             <span class="item-quantity">${item.quantity}</span>
             <button class="btn-plus" data-id="${item.id}">+</button>
-            <button class="btn-remove" data-id="${
-              item.id
-            }"><i class="fa-solid fa-trash"></i></button>
+            <button class="btn-remove" data-id="${item.id}"><i class="fa-solid fa-trash"></i></button>
           </div>
           <div class="item-total">$${itemTotal.toFixed(2)} USD</div>
         </div>
@@ -133,104 +116,105 @@ document.addEventListener("DOMContentLoaded", function () {
       cartItemsContainer.appendChild(cartItemElement);
     });
 
-    totalSpan.textContent = `$${total.toFixed(2)} USD`;
+    if (totalSpan) totalSpan.textContent = `$${total.toFixed(2)} USD`;
 
+    // Add event listeners to quantity buttons
     document.querySelectorAll(".btn-minus").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const id = this.getAttribute("data-id");
-        updateQuantity(id, -1);
-      });
+      btn.addEventListener("click", () => updateQuantity(btn.dataset.id, -1));
     });
-
     document.querySelectorAll(".btn-plus").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const id = this.getAttribute("data-id");
-        updateQuantity(id, 1);
-      });
+      btn.addEventListener("click", () => updateQuantity(btn.dataset.id, 1));
     });
-
     document.querySelectorAll(".btn-remove").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const id = this.getAttribute("data-id");
-        removeFromCart(id);
-      });
+      btn.addEventListener("click", () => removeFromCart(btn.dataset.id));
     });
   }
 
-  function updateQuantity(id, change) {
-    const item = cart.find((item) => item.id === id);
-    if (item) {
-      item.quantity += change;
-      if (item.quantity <= 0) {
-        cart = cart.filter((item) => item.id !== id);
-      }
-      localStorage.setItem("toyStoreCart", JSON.stringify(cart));
-      updateCartCount();
+  // Modal functions
+  function openCartModal() {
+    if (modal) {
+      modal.style.display = "block";
+      document.body.style.overflow = "hidden";
       updateCartDisplay();
     }
   }
 
-  function removeFromCart(id) {
-    cart = cart.filter((item) => item.id !== id);
-    localStorage.setItem("toyStoreCart", JSON.stringify(cart));
-    updateCartCount();
-    updateCartDisplay();
-    showNotification("Item removed from cart", "error");
-  }
-
-  function showNotification(message, type = "success") {
-    const notification = document.createElement("div");
-    notification.className = `notification ${type}`;
-    notification.textContent = message;
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-      notification.classList.add("hiding");
-      setTimeout(() => {
-        notification.remove();
-      }, 300);
-    }, 3000);
-  }
-
-  checkoutBtn.addEventListener("click", function () {
-    if (cart.length === 0) {
-      showNotification("Your cart is empty!", "error");
-      return;
+  function closeCartModal() {
+    if (modal) {
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
     }
-    showNotification("Order placed successfully!", "success");
-    cart = [];
-    localStorage.removeItem("toyStoreCart");
-    updateCartCount();
-    updateCartDisplay();
-    closeCartModal();
-  });
+  }
 
-  catalogBtn.addEventListener("click", function () {
-    scrollToCatalog();
-  });
-
-  shopNowBtns.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      scrollToCatalog();
-    });
-  });
-
+  // Scroll to catalog
   function scrollToCatalog() {
     const catalogSection = document.querySelector(".products-section");
     if (catalogSection) {
-      catalogSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      catalogSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
-  window.scrollToCatalog = scrollToCatalog;
+  // Event Listeners
+  if (cartBtn) cartBtn.addEventListener("click", openCartModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeCartModal);
+  if (continueBtn) continueBtn.addEventListener("click", closeCartModal);
 
-  const subscribeForm = document.getElementById("subscribe-form");
-  const subscribeSuccess = document.getElementById("subscribe-success");
-  const subscribeEmail = document.getElementById("subscribe-email");
+  window.addEventListener("click", function (event) {
+    if (event.target === modal) closeCartModal();
+  });
 
+  // Add to cart buttons
+  addToCartBtns.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const id = this.getAttribute("data-id");
+      const name = this.getAttribute("data-name");
+      const price = this.getAttribute("data-price");
+      const img = this.getAttribute("data-img");
+
+      const originalText = this.textContent;
+      this.textContent = "✓ Added!";
+      this.style.backgroundColor = "#4CAF50";
+      this.disabled = true;
+
+      setTimeout(() => {
+        this.textContent = originalText;
+        this.style.backgroundColor = "";
+        this.disabled = false;
+      }, 1500);
+
+      addToCart(id, name, price, img);
+      showNotification(`${name} added to cart!`);
+    });
+  });
+
+  // Checkout
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", function () {
+      if (cart.length === 0) {
+        showNotification("Your cart is empty!", "error");
+        return;
+      }
+      showNotification(
+        "Order placed successfully! Thank you for shopping!",
+        "success",
+      );
+      cart = [];
+      localStorage.removeItem("toyStoreCart");
+      updateCartCount();
+      updateCartDisplay();
+      closeCartModal();
+    });
+  }
+
+  // Catalog button
+  if (catalogBtn) catalogBtn.addEventListener("click", scrollToCatalog);
+
+  // Shop now buttons
+  shopNowBtns.forEach((btn) => {
+    btn.addEventListener("click", scrollToCatalog);
+  });
+
+  // Subscribe form
   if (subscribeForm) {
     subscribeForm.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -242,12 +226,13 @@ document.addEventListener("DOMContentLoaded", function () {
         showNotification("Please enter a valid email address", "error");
         return;
       }
-      setTimeout(() => {
+
+      if (subscribeSuccess) {
         subscribeSuccess.style.display = "flex";
         subscribeForm.style.display = "none";
         showNotification(
-          "Successfully subscribed! Check your email for 10% discount code,",
-          "success"
+          "Successfully subscribed! Check your email for 10% discount code!",
+          "success",
         );
         subscribeEmail.value = "";
 
@@ -255,7 +240,28 @@ document.addEventListener("DOMContentLoaded", function () {
           subscribeSuccess.style.display = "none";
           subscribeForm.style.display = "block";
         }, 5000);
-      }, 1000);
+      }
     });
   }
+
+  // Initialize
+  updateCartCount();
+  updateCartDisplay();
+
+  // Add fadeOut animation for notifications
+  const style = document.createElement("style");
+  style.textContent = `
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+  `;
+  document.head.appendChild(style);
 });
+
+// Global function for inline onclick
+window.scrollToCatalog = function () {
+  const catalogSection = document.querySelector(".products-section");
+  if (catalogSection) {
+    catalogSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+};
